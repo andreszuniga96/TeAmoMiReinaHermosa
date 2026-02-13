@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amor, Mi Reina Hermosa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        // Configuración personalizada de Tailwind
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'script': ['Dancing Script', 'cursive'],
+                        'body': ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        'amor-primary': '#ff4d6d', // Rosa fuerte
+                        'amor-secondary': '#ff8fa3', // Rosa claro
+                        'amor-bg': '#fff0f3', // Fondo muy clarito
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animación suave para las fotos */
+        .hover-scale { transition: transform 0.3s ease-in-out; }
+        .hover-scale:hover { transform: scale(1.03); }
+        /* Ocultar elementos inicialmente */
+        .hidden-surprise { display: none; }
+    </style>
+</head>
+<body class="bg-amor-bg font-body text-gray-800">
+
+    <section class="min-h-screen flex flex-col justify-center items-center p-6 text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('assets/foto-luces.jpg')] bg-cover bg-center opacity-20 z-0"></div>
+        <div class="z-10 max-w-2xl animate-fade-in-up">
+            <h1 class="font-script text-5xl md:text-7xl text-amor-primary mb-4">¡Feliz Cumplemes, Mi Reina Hermosa!</h1>
+            <p class="text-xl md:text-2xl mb-8 text-gray-700 leading-relaxed">
+                Hoy celebramos otro mes de felicidad juntos. Quería hacer algo diferente para recordarte lo increíblemente importante que eres para mí.
+            </p>
+            <a href="#recuerdos" class="bg-amor-primary hover:bg-rose-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-300 transform hover:-translate-y-1">
+                Ver nuestra historia
+            </a>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white px-6">
+        <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-10">
+            <div class="w-full md:w-1/2 rounded-2xl overflow-hidden shadow-2xl rotate-2 hover:rotate-0 transition duration-500">
+                <img src="assets/foto-elegante.jpg" alt="Nosotros elegantes" class="w-full h-auto object-cover">
+            </div>
+            <div class="w-full md:w-1/2">
+                <h2 class="font-script text-4xl text-amor-primary mb-6">Por qué tú...</h2>
+                <p class="text-lg mb-4">
+                    Cada día a tu lado es una nueva aventura. No importa si estamos en una cita elegante o simplemente paseando, tú haces que cada momento sea especial.
+                </p>
+                <p class="text-lg">
+                    Gracias por tu apoyo incondicional, por tus risas y por ser mi compañera de equipo. Soy el hombre más afortunado del mundo.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="recuerdos" class="py-16 px-6 bg-amor-bg">
+        <h2 class="text-center font-script text-5xl text-amor-primary mb-12">Nuestros Momentos Mágicos</h2>
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <div class="bg-white p-3 rounded-xl shadow-md hover-scale">
+                <img src="assets/foto-carnaval.jpeg" alt="Aventuras coloridas" class="rounded-lg w-full h-64 object-cover mb-3">
+                <p class="text-center text-amor-primary font-semibold">Nuestras aventuras locas</p>
+            </div>
+
+            <div class="bg-white p-3 rounded-xl shadow-md hover-scale md:-mt-8">
+                <img src="assets/foto-corazon.jpg" alt="Corazón" class="rounded-lg w-full h-80 object-cover mb-3">
+                <p class="text-center text-amor-primary font-semibold">En el centro de mi corazón</p>
+            </div>
+
+            <div class="bg-white p-3 rounded-xl shadow-md hover-scale">
+                <img src="assets/foto-beso.jpg" alt="Un beso" class="rounded-lg w-full h-64 object-cover mb-3">
+                <p class="text-center text-amor-primary font-semibold">Cada beso tuyo</p>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <section class="py-20 px-6 bg-white text-center">
+        <h2 class="font-script text-4xl text-amor-primary mb-8">¿Por qué te amo hoy?</h2>
+        <p class="mb-6 text-gray-600">Presiona el botón para descubrir una razón...</p>
+        
+        <div class="bg-amor-bg border-2 border-amor-secondary p-8 rounded-2xl max-w-lg mx-auto shadow-inner min-h-[150px] flex items-center justify-center mb-8 relative">
+             <span class="absolute top-[-15px] left-1/2 transform -translate-x-1/2 text-3xl">💌</span>
+            <p id="love-note-text" class="text-2xl text-gray-700 font-script italic">"Haz clic abajo..."</p>
+        </div>
+
+        <button onclick="generarNota()" class="bg-amor-secondary hover:bg-amor-primary text-white font-bold py-3 px-8 rounded-full shadow-md transition duration-300">
+            Dime una razón 💕
+        </button>
+    </section>
+
+    <section class="py-16 px-6 bg-amor-bg text-center">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="font-script text-4xl text-amor-primary mb-6">Esta canción es para ti 🎶</h2>
+            <p class="text-gray-600 mb-8 italic">"Porque cada vez que la escucho, me acuerdo de nuestro mejor momento..."</p>
+            
+            <div class="shadow-2xl rounded-2xl overflow-hidden">
+                <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/3fJHbMUnzceimOnNjp63fF?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 text-center bg-gradient-to-b from-amor-bg to-rose-200">
+        <h2 class="text-3xl font-bold mb-8">Una última cosa...</h2>
+        <button id="btn-sorpresa" class="bg-amor-primary text-white text-xl font-bold py-4 px-10 rounded-full shadow-xl animate-bounce">
+            Pulsa aquí para tu sorpresa final 🎁
+        </button>
+
+        <div id="mensaje-final" class="hidden-surprise mt-12 max-w-2xl mx-auto bg-white p-8 rounded-3xl shadow-2xl border-4 border-amor-primary z-50 relative">
+            <h3 class="font-script text-5xl text-amor-primary mb-4">¡Te Amo Infinitamente!</h3>
+            <p class="text-xl text-gray-700 mb-6">
+                Gracias por hacer de este mes y de todos los días algo extraordinario. No puedo esperar a ver todo lo que el futuro nos depara.
+            </p>
+            <p class="font-bold text-2xl text-amor-secondary">Con todo mi amor,<br> Ivan Zuñiga</p>
+        </div>
+    </section>
+
+    <footer class="py-6 text-center text-white bg-amor-secondary text-sm">
+        <p>Hecho con ❤️ exclusivamente para ti. Hoy y siempre.</p>
+    </footer>
+
+
+    <script>
+        // --- Lógica de las Notas de Amor ---
+        const notas = [
+            "Amo cómo se iluminan tus ojos cuando te ríes.",
+            "Amo la paz que siento cuando estoy contigo.",
+            "Amo cómo me apoyas en mis locuras.",
+            "Amo tus abrazos que reinician mi día.",
+            "Amo nuestras conversaciones interminables.",
+            "Amo simplemente que existas y estés en mi vida.",
+            "Amo cómo te preocupas por los demás.",
+            "Amo hacer planes de futuro contigo."
+        ];
+
+        function generarNota() {
+            const textoElemento = document.getElementById('love-note-text');
+            const indiceAleatorio = Math.floor(Math.random() * notas.length);
+            textoElemento.style.opacity = 0; // Efecto de desvanecimiento
+            setTimeout(() => {
+                textoElemento.innerText = `"${notas[indiceAleatorio]}"`;
+                textoElemento.style.opacity = 1;
+            }, 300);
+        }
+
+        // --- Lógica de la Sorpresa Final ---
+        const btnSorpresa = document.getElementById('btn-sorpresa');
+        const mensajeFinal = document.getElementById('mensaje-final');
+
+        btnSorpresa.addEventListener('click', () => {
+            // Lanzar confeti
+            confetti({
+                particleCount: 200,
+                spread: 100,
+                origin: { y: 0.6 },
+                colors: ['#ff4d6d', '#ff8fa3', '#ffffff']
+            });
+
+            // Mostrar mensaje y ocultar botón
+            btnSorpresa.style.display = 'none';
+            mensajeFinal.style.display = 'block';
+            mensajeFinal.classList.add('animate-fade-in');
+            
+            // Scroll suave hacia el mensaje
+            mensajeFinal.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // Animación simple de entrada
+        document.addEventListener('DOMContentLoaded', () => {
+           document.body.classList.add('opacity-100');
+        });
+
+    </script>
+    <style>
+         /* Animación de entrada simple */
+        body { opacity: 0; transition: opacity 0.8s ease-in; }
+        .animate-fade-in-up { animation: fadeInUp 1s ease-out; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</body>
+</html>
